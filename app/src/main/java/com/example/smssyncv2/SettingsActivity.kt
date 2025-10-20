@@ -1,7 +1,6 @@
 package com.example.smssyncv2
 
 import android.os.Bundle
-import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
@@ -11,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.smssyncv2.data.Endpoint
 import com.example.smssyncv2.databinding.ActivitySettingsBinding
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -30,6 +30,7 @@ class SettingsActivity : AppCompatActivity() {
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         viewModel = ViewModelProvider(this)[SettingsViewModel::class.java]
@@ -76,13 +77,14 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun showAddEditEndpointDialog(endpoint: Endpoint?) {
-        val editText = EditText(this)
-        editText.hint = getString(R.string.http_endpoint_url)
+        val dialogView = layoutInflater.inflate(R.layout.dialog_endpoint, null)
+        val editText = dialogView.findViewById<TextInputEditText>(R.id.endpointUrlEditText)
+
         endpoint?.let { editText.setText(it.url) }
 
         AlertDialog.Builder(this)
             .setTitle(if (endpoint == null) R.string.add_endpoint else R.string.edit_endpoint)
-            .setView(editText)
+            .setView(dialogView)
             .setPositiveButton(if (endpoint == null) R.string.add else R.string.save) { _, _ ->
                 val url = editText.text.toString()
                 if (url.isNotEmpty()) {
@@ -110,16 +112,11 @@ class SettingsActivity : AppCompatActivity() {
             try {
                 val response = OkHttpClient().newCall(request).execute()
                 val responseBody = response.body?.string()
-                showSnackbar("Test message sent to ${endpoint.url}. Response: $responseBody")
-                print(responseBody)
+                showSnackbar("Test message sent. Response: $responseBody")
             } catch (e: Exception) {
-                showSnackbar("Failed to send test message to ${endpoint.url}. Error: ${e.message}")
+                showSnackbar("Failed to send test message: ${e.message}")
             }
         }
-
-        val curlCommand = "curl -X POST -H 'Content-type: application/json' --data '$json' ${endpoint.url}"
-        print(curlCommand)
-        showSnackbar(curlCommand)
     }
 
     private fun showSnackbar(message: String) {

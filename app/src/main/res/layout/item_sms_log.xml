@@ -37,19 +37,22 @@
 
     <ImageView
         android:id="@+id/statusImageView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/retryButton"
         tools:src="@android:drawable/checkbox_on_background" />
 
     <ImageButton
         android:id="@+id/retryButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/retry"
-        android:src="@android:drawable/ic_menu_rotate"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:padding="12dp"
+        android:src="@drawable/ic_retry"
+        app:layout_constraintBottom_toBottomOf="@+id/statusImageView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/statusImageView" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
