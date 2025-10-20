@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">SMS Sync V2</string>
+    <string name="add_endpoint">Add Endpoint</string>
+    <string name="edit_endpoint">Edit Endpoint</string>
+    <string name="http_endpoint_url">HTTP Endpoint URL</string>
+    <string name="add">Add</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="test">Test</string>
+    <string name="settings">Settings</string>
+    <string name="retry">Retry</string>
+</resources>
